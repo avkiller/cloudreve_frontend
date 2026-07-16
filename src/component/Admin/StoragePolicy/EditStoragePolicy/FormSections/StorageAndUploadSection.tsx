@@ -72,7 +72,7 @@ const StorageAndUploadSection = () => {
     const form = formRef.current;
     const originalCheckValidity = form.checkValidity.bind(form);
 
-    const hasUniqueVar = (value: string) => /(\{randomkey8\}|\{randomkey16\}|\{randomkey4\}|\{randomnum2\}|\{second}\}|\{uuid\})/.test(value);
+    const hasUniqueVar = (value: string) => /(\{randomkey8\}|\{randomkey16\}|\{randomkey4\}|\{randomnum2\}|\{second}\}|\{randomempty}\}|\{uuid\})/.test(value);
 
     form.checkValidity = () => {
       const dirHasUnique = hasUniqueVar(values.dir_name_rule || "");
