@@ -3,6 +3,8 @@ import { MagicVar } from "../../../Common/MagicVarDialog";
 export const commonMagicVars: MagicVar[] = [
   { name: "{randomkey16}", value: "policy.magicVar.16digitsRandomString", example: "a1b2c3d4e5f6g7h8" },
   { name: "{randomkey8}", value: "policy.magicVar.8digitsRandomString", example: "a1b2c3d4" },
+  { name: "{randomkey4}", value: "policy.magicVar.4digitsRandomString", example: "a1b2" },
+  { name: "{randomkey_empty}", value: "policy.magicVar.emptyString", example: "" },
   { name: "{timestamp}", value: "policy.magicVar.secondTimestamp", example: "1609459200" },
   { name: "{timestamp_nano}", value: "policy.magicVar.nanoTimestamp", example: "1609459200000000000" },
   { name: "{randomnum2}", value: "policy.magicVar.randomNumber", example: "0-1" },

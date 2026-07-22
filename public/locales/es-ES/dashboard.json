@@ -1010,6 +1010,8 @@
       "example": "Ejemplo",
       "16digitsRandomString": "Cadena aleatoria de 16 dígitos",
       "8digitsRandomString": "Cadena aleatoria de 8 dígitos",
+      "4digitsRandomString": "4 digits random string",
+      "emptyString": "empty string",
       "secondTimestamp": "Marca de tiempo",
       "nanoTimestamp": "Marca de tiempo nano",
       "uid": "ID de usuario",

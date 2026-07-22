@@ -1011,6 +1011,8 @@
       "example": "Example",
       "16digitsRandomString": "16 digits random string",
       "8digitsRandomString": "8 digits random string",
+      "4digitsRandomString": "4 digits random string",
+      "emptyString": "empty string",
       "secondTimestamp": "Timestamp",
       "nanoTimestamp": "Nano timestamp",
       "uid": "User ID",
