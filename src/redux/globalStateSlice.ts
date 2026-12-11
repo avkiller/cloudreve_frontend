@@ -146,6 +146,11 @@ export interface GlobalStateSlice {
   shareLinkDialogOpen?: boolean;
   shareLinkDialogFile?: FileResponse;
   shareLinkDialogShare?: Share;
+  lastUpdatedShare?: {
+    id: string;
+    note?: string;
+    revision: number;
+  };
 
   // Version control dialog
   versionControlDialogOpen?: boolean;
@@ -248,6 +253,7 @@ export interface GlobalStateSlice {
   musicPlayer?: MusicPlayerState;
   excalidrawViewer?: GeneralViewerState;
   archiveViewer?: GeneralViewerState;
+  modelViewer?: GeneralViewerState;
 
   // Viewer selector
   viewerSelector?: ViewerSelectorState;
@@ -425,6 +431,7 @@ export const globalStateSlice = createSlice({
       state.epubViewer = undefined;
       state.excalidrawViewer = undefined;
       state.archiveViewer = undefined;
+      state.modelViewer = undefined;
     },
     setExtractArchiveDialog: (
       state,
@@ -611,6 +618,12 @@ export const globalStateSlice = createSlice({
     closeArchiveViewer: (state) => {
       state.archiveViewer && (state.archiveViewer.open = false);
     },
+    setModelViewer: (state, action: PayloadAction<GeneralViewerState>) => {
+      state.modelViewer = action.payload;
+    },
+    closeModelViewer: (state) => {
+      state.modelViewer && (state.modelViewer.open = false);
+    },
     addShareInfo: (state, action: PayloadAction<{ info: Share; id: string }>) => {
       state.shareInfo[action.payload.id] = action.payload.info;
     },
@@ -741,6 +754,19 @@ export const globalStateSlice = createSlice({
     },
     closeShareLinkDialog: (state) => {
       state.shareLinkDialogOpen = false;
+    },
+    notifyShareUpdated: (
+      state,
+      action: PayloadAction<{
+        id: string;
+        note?: string;
+      }>,
+    ) => {
+      state.lastUpdatedShare = {
+        id: action.payload.id,
+        note: action.payload.note,
+        revision: (state.lastUpdatedShare?.revision ?? 0) + 1,
+      };
     },
     setSidebar: (state, action: PayloadAction<{ open: boolean; target?: FileResponse | string }>) => {
       state.sidebarOpen = action.payload.open;
@@ -905,6 +931,7 @@ export const {
   addShareInfo,
   setShareLinkDialog,
   closeShareLinkDialog,
+  notifyShareUpdated,
   setChangeIconDialog,
   closeChangeIconDialog,
   setTagsDialog,
@@ -937,6 +964,8 @@ export const {
   setSearchPopup,
   setExcalidrawViewer,
   closeExcalidrawViewer,
+  setModelViewer,
+  closeModelViewer,
   setDirectLinkManagementDialog,
   closeDirectLinkManagementDialog,
   setShareReadmeDetect,
